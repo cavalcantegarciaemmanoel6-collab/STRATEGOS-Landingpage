@@ -1,0 +1,414 @@
+/* Importação das fontes */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Crimson+Text:wght@400;600;700&display=swap');
+
+/* Configurações Gerais */
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+
+    --azul: #07182b;
+    --azul-claro: #102b45;
+    --dourado: #e8a947;
+    --dourado-claro: #ffd18a;
+    --papel: #ead0a5;
+    --branco: #f8e9ce;
+
+}
+
+body {
+    background: var(--azul);
+    color: var(--branco);
+    font-family: "Crimson Text", Georgia, serif;
+    font-size: 17px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+
+/* Menu */
+
+.topo {
+    height: 72px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: #06172af5;
+    border-bottom: 1px solid var(--dourado);
+    position: sticky;
+    z-index: 20;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--dourado-claro);
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 19px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.logo img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.nevegacao {
+    display: flex;
+    gap: 25px;
+}
+
+.navegacao a {
+    transition: 0.3s;
+}
+
+.navegacao a:hover {
+    color: var(--dourado-claro);
+}
+
+.menu-botao {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--dourado);
+    font-size: 26px;
+}
+
+/* Botões */
+
+.botao {
+    border: 1px solid #ffcf83;
+    color: #211508;
+    border-radius: 30px;
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #ffe0a3, #d58a2f, #f5c36f);
+    box-shadow: 0 4px 12px #0006;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.botao:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.1);
+}
+
+/* Apresentação */
+
+.hero {
+    min-height: 445px;
+    padding: 40px 9%;
+    display: flex;
+    align-items: center;
+    position: relative;
+
+    background: linear-gradient(90deg, #06172b 0%, #07182bdc 35%, #07182b22 100%), url(../img/hero-grecia.jpg);
+    background-position: center;
+    background-size: cover;
+}
+
+.hero-conteudo {
+    max-width: 490px;
+    position: relative;
+    z-index: 2;
+}
+
+.selo {
+    width: 90px;
+    height: 90px;
+    border: 2px solid var(--dourado);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin-bottom: 10px;
+    box-shadow: 0 0 0 6px #dba04a22;
+}
+
+.selo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.hero h1 {
+    color: #f4bd67;
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 65px;
+    font-weight: 600;
+}
+
+.hero h2 {
+    color: #ffcf80;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    max-width: 390px;
+    line-height: 1.3;
+    font-size: 18px;
+}
+
+.hero-acoes {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-top: 20px;
+
+}
+
+.hero-acoes a {
+    transition: 0.3;
+}
+
+.hero-acoes a:hover {
+    color: var(--dourado-claro);
+}
+
+.frase-hero {
+    position: absolute;
+    right: 8%;
+    top: 18%;
+    color: #152236;
+    font-size: 19px;
+    font-weight: bold;
+    font-style: italic;
+    text-align: center;
+}
+
+.frase-hero small {
+    display: block;
+    margin-top: 10px;
+}
+
+/* Funcionalidades */
+
+.funcionalidades {
+    padding: 28px 7%;
+    background-color: var(--papel);
+    background-image: radial-gradient(ellipse at 20% 20%, #fff2d266, transparent 40%);
+    color: #171b22;
+}
+
+.titulo-secao {
+    text-align: center;
+    font-size: 25px;
+    margin-bottom: 25px;
+    color: #101d2e;
+}
+
+.card {
+    text-align: center;
+    border: 1px solid #a77b4b;
+    border-radius: 5px;
+    padding: 10px;
+    min-height: 160px;
+    background: #eacb9c80;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 12px #67401e33;
+}
+
+.icone {
+    width: 65px;
+    height: 65px;
+    border: 2px solid var(--dourado);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 10px;
+    background: #102b45;
+    color: var(--dourado-claro);
+    font-size: 32px;
+}
+
+.card h3 {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.card p {
+    font-size: 16px;
+    line-height: 1.2;
+}
+
+/* Sobre e Benefícios */
+
+.sobre-beneficios {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 15px;
+    padding: 15px 3%;
+    background: var(--azul);
+}
+
+.sobre, .beneficios {
+    border: 1px solid #9a6c36;
+    border-radius: 9px;
+    overflow: hidden;
+    background: linear-gradient(110deg, #06182b, #102b45);
+    min-height: 210px;
+
+}
+
+.sobre {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+}
+
+.sobre-texto {
+    padding: 22px;
+}
+
+.sobre-texto h2, .beneficios h2 {
+    color: #f2b85d;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.sobre-texto p {
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.sobre-imagem {
+    background: url(../img/filosofos.jpg);
+    background-size: cover;
+    background-position: center;
+}
+
+.sobre-texto .botao {
+    display: inline-block;
+    padding: 9px 16px;
+    font-size: 15px;
+}
+
+/* Benefícios */
+
+.beneficios {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+
+}
+
+.beneficios-lista {
+    padding: 22px;
+}
+
+.beneficios ul {
+    list-style: none;
+    display: grid;
+    gap: 9px;
+}
+
+.beneficios li::before {
+    content: "v";
+    color: #f2ae43;
+    font-size: 21px;
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+.numeros {
+    border-left: 1px solid #9a6c36;
+    padding: 15px;
+    display: grid;
+    gap: 10px;
+    align-content: center;
+}
+
+.numeros strong {
+    display: block;
+    font-family: "Cinzel", Georgia, serif; 
+    font-size: 22px;
+    color:white;
+}
+
+.numeros small {
+    font-size: 14px;
+}
+
+/* Impacto */ 
+
+.impacto {
+    background: var(--papel);
+    color: #171b22;
+    padding: 20px 4%;
+    display: grid;
+    grid-template-columns: 0.8fr 1fr 1.3fr auto;
+    gap: 20px;
+    align-items: center;
+}
+
+.impacto-imagem {
+    height: 120px;
+    background: url(../img/templo.jpg);
+    background-size: cover;
+    background-position: center;
+}
+
+.impacto-texto h2 {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.impacto-texto p {
+    line-height: 1.2;
+}
+
+.citacao {
+    padding: 18px;
+    text-align: center;
+    color: #f7d59e;
+    font-style: italic;
+    background: var(--azul);
+    border: 3px double var(--dourado);
+    border-radius: 7px;
+}
+
+.citacao small {
+    display: block;
+    margin-top: 10px;
+
+}
+
+/* FAQ */
+
+.faq {
+    padding: 35px 12%;
+    background: var(--papel);
+    color: #171b22;
+}
+
+.faq-item {
+    border-bottom: 1px solid #a67a48;
+}
+
+.faq-pergunta {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 5px;
+    border: none;
+    
+}
