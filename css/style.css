@@ -67,6 +67,7 @@ button {
 .logo img {
     width: 48px;
     height: 48px;
+    border-radius: 50%;
     object-fit: contain;
 }
 
@@ -137,7 +138,13 @@ button {
     display: grid;
     place-items: center;
     margin-bottom: 10px;
-    box-shadow: 0 0 0 6px #dba04a22;
+    cursor: grab;
+    perspective: 800px;
+    touch-action: pan-y;
+}
+
+.selo:active {
+    cursor: grabbing;
 }
 
 .selo img {
@@ -145,6 +152,7 @@ button {
     height: 100%;
     object-fit: contain;
     border-radius: 50%;
+    pointer-events: none;
 }
 
 .hero h1 {
@@ -186,7 +194,7 @@ button {
     position: absolute;
     right: 8%;
     top: 18%;
-    color: #152236;
+    color: var(--branco);
     font-size: 19px;
     font-weight: bold;
     font-style: italic;
@@ -234,12 +242,17 @@ button {
     height: 65px;
     border: 2px solid var(--dourado);
     border-radius: 50%;
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     margin: 0 auto 10px;
     background: #102b45;
-    color: var(--dourado-claro);
-    font-size: 32px;
+}
+
+.icone img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
 }
 
 .card h3 {
@@ -410,5 +423,326 @@ button {
     justify-content: space-between;
     padding: 15px 5px;
     border: none;
+    background: none;
+    text-align: left;
+    font-size: 19px;
+    font-weight: bold;
+    color: #182338;
+    
+}
+
+.faq-pergunta span {
+    font-size: 24px;
+    color: #9a6024;
+}
+
+.faq-resposta {
+    display: none;
+    padding: 0 5px 15px;
+    line-height: 1.4;
+}
+
+.faq-item.aberto .faq-resposta {
+    display: block;
+}
+
+/* Rodapé */
+
+.rodape {
+    min-height: 80px;
+    padding: 20px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: #06172a;
+    border-top: 1px solid var(--dourado);
+}
+
+.rodape p {
+    color: #f4bd67;
+    font-size: 18px;
+}
+
+.rodape nav {
+    display: flex;
+    gap: 18px;
+}
+
+/* Modal Login */
+
+.modal-fundo {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: #020914d9;
+    padding: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-fundo.visivel {
+    display: flex;
+}
+
+.modal {
+    width: 100%;
+    max-width: 430px;
+    position: relative;
+    padding: 30px;
+    color: var(--branco);
+    border: 1px solid var(--dourado);
+    border-radius: 12px;
+    background: linear-gradient(145deg, #102b45, #06172a);
+}
+
+.modal-logo {
+    width: 65px;
+    height: 65px;
+    margin-bottom: 12px;
+}
+
+.modal-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.modal h2 {
+    color: var(--dourado-claro);
+    font-family: "Cinzel", Georgia, serif;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.fechar-modal {
+    position: absolute;
+    right: 15px;
+    top: 8px;
+    border: none;
+    background: none;
+    color: var(--dourado-claro);
+    font-size: 30px;
+}
+
+.modal label {
+    display: block;
+    margin: 12px 0 5px;
+}
+
+.modal input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #9d784b;
+    border-radius: 6px;
+    color: white;
+    background: #071a2d;
+}
+
+.modal form .botao {
+    width: 100%;
+    margin-top: 18px;
+}
+
+#mensagemForm {
+    margin-top: 12px;
+    color: var(--dourado-claro);
+    text-align: center;
+}
+
+.modal small {
+    display: block;
+    text-align: center;
+    margin-top: 12px;
+    color: #b7c1ca;
+}
+
+/* Voltar ao topo */
+
+.voltar-topo {
+    display: none;
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--dourado);
+    border-radius: 50%;
+    background: var(--azul-claro);
+    color: var(--dourado-claro);
+    font-size: 23px;
+}
+
+.voltar-topo.visivel {
+    display: block;
+}
+
+/* Responsividade  - Tablet */
+
+@media (max-width: 900px) {
+    .navegacao {
+        gap: 12px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .impacto {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .citacao {
+        grid-column: 1/3;
+    }
+    
+}
+
+/* Responsividade - Celular */
+
+@media (max-width: 650px) {
+
+    .topo {
+        height: 65px;
+    }
+
+    .logo img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .menu-botao {
+        display: block;
+        margin-left: auto;
+    }
+
+    .topo > .botao {
+        display: none;
+    }
+
+    .navegacao {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        padding: 20px;
+        background: var(--azul);
+        flex-direction: column;
+    }
+
+    .navegacao.aberta {
+        display: flex;
+    }
+
+    .hero {
+        min-height: 550px;
+        padding: 35px 6%;
+        background-position: 60% center;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .hero h2 {
+        font-size: 20px;
+    }
+
+    .frase-hero {
+        top: auto;
+        bottom: 35px;
+        right: 5%;
+        color: white;
+        text-shadow: 0 2px 5px black;
+        font-size: 16px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sobre-beneficios {
+        grid-template-columns: 1fr;
+    }
+
+    .sobre {
+        grid-template-columns: 1fr;
+    }
+
+    .sobre-imagem {
+        min-height: 180px;
+    }
+
+    .beneficios {
+        grid-template-columns: 1fr;
+    }
+
+    .numeros {
+        border-left: none;
+        border-top: 1px solid #9a6c36;
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .impacto {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .impacto-texto {
+        grid-column: 2;
+    }
+
+    .citacao {
+        grid-column: 1/3;
+    }
+
+    .impacto > .botao {
+        grid-column: 1/3;
+        justify-self: center;
+    }
+
+    .faq {
+        padding: 30px 6%;
+    }
+
+    .rodape {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .rodape nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+/* Celulares pequenos */
+
+@media (max-width: 425px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero-acoes {
+        flex-wrap: wrap;
+    }
+
+    .numeros {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .impacto {
+        grid-template-columns: 1fr;
+    }
+
+    .impacto-texto, .citacao, .impacto > .botao {
+        grid-column: 1;
+    }
     
 }
